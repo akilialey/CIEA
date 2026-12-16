@@ -523,3 +523,16 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 960px) { .member, .member:nth-child(even) { grid-template-columns: 1fr; } .member:nth-child(even) .member-photo { order: 0; } .member-photo { max-width: 420px; } }
 .member-photo .avatar { display: grid; place-items: center; border: 0; background: var(--deep); background-image: radial-gradient(circle at 70% 25%, rgba(0, 168, 176, .55), transparent 60%); }
 .member-photo .avatar span { font-family: var(--display); font-weight: 500; font-size: clamp(4rem, 3rem + 4vw, 7rem); letter-spacing: -0.02em; color: var(--sun); }
+
+/* Floating WhatsApp chat button */
+.wa-fab { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.25rem .8rem 1rem; border-radius: 999px; background: var(--deep); color: #fff; font-family: var(--text); font-weight: 500; font-size: 1rem; line-height: 1; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), var(--shadow); transition: transform .25s var(--ease), background-color .2s; }
+.wa-fab svg { width: 26px; height: 26px; flex: none; color: var(--sun); }
+.wa-fab:hover { background: var(--deep-2); transform: translateY(-2px); }
+.wa-fab:focus-visible { outline: 3px solid var(--lagoon); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .wa-fab { padding: 0; width: 58px; height: 58px; justify-content: center; }
+  .wa-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wa-fab svg { width: 30px; height: 30px; }
+  .site-footer { padding-bottom: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab { transition: none; } }
